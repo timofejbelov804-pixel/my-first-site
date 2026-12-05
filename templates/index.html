@@ -59,13 +59,15 @@
         }
 
         /* --- ОСНОВНОЙ КОНТЕНТ --- */
-           .main-content {
+                .main-content {
             margin-left: 260px; /* Отступ под ширину меню */
             padding: 50px;
-            width: 100%;
+            width: calc(100% - 260px); /* Учитываем ширину меню */
+            min-height: 100vh;
             display: flex;
             justify-content: center;
-            align-items: flex-start;
+            align-items: center; /* Центрируем по вертикали */
+            box-sizing: border-box;
         }
 
         .card {
