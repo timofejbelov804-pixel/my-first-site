@@ -26,9 +26,15 @@
         .sidebar a:hover { background-color: #334155; color: #38bdf8; }
         .sidebar a.active { background-color: #0ea5e9; color: white; }
 
-        .main-content {
-            margin-left: 260px; padding: 50px; width: 100%;
-            display: flex; justify-content: center; align-items: flex-start;
+               .main-content {
+            margin-left: 260px; /* Отступ под ширину меню */
+            padding: 50px;
+            width: calc(100% - 260px); /* Учитываем ширину меню */
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center; /* Центрируем по вертикали */
+            box-sizing: border-box;
         }
         .card {
             max-width: 650px; background: #1e293b; padding: 50px; border-radius: 16px; 
