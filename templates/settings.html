@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Настройки сайта</title>
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(135deg, #e0eafc 0%, #cfdef3 100%);
+            --text-color: #333;
+            --nav-bg: rgba(255, 255, 255, 0.7);
+            --nav-text: #2c3e50;
+            --card-bg: #ffffff;
+            --card-shadow: rgba(0,0,0,0.1);
+            --btn-bg: #3498db;
+            --btn-hover: #2980b9;
+            --border-color: #ccc;
+        }
+        body.dark-theme {
+            --bg-gradient: linear-gradient(135deg, #1e1e2f 0%, #0f172a 100%);
+            --text-color: #e2e8f0;
+            --nav-bg: rgba(0, 0, 0, 0.3);
+            --nav-text: #94a3b8;
+            --card-bg: #1e293b;
+            --card-shadow: rgba(0,0,0,0.5);
+            --btn-bg: #0ea5e9;
+            --btn-hover: #0284c7;
+            --border-color: #475569;
+        }
+        body { 
+            font-family: 'Segoe UI', Arial, sans-serif; 
+            background: var(--bg-gradient);
+            color: var(--text-color); 
+            margin: 0; padding: 0;
+            min-height: 100vh;
+            display: flex; flex-direction: column;
+            transition: background 0.3s, color 0.3s;
+        }
+        .navbar {
+            background-color: var(--nav-bg);
+            padding: 20px; text-align: center;
+            display: flex; justify-content: center; align-items: center; gap: 30px;
+            backdrop-filter: blur(5px); transition: background 0.3s;
+        }
+        .navbar a {
+            color: var(--nav-text); text-decoration: none;
+            font-weight: 600; font-size: 18px; transition: color 0.3s;
+        }
+        .navbar a:hover { color: var(--btn-bg); }
+        
+        .container {
+            max-width: 700px; margin: auto; background: var(--card-bg);
+            padding: 40px 50px; border-radius: 20px; box-shadow: 0 10px 30px var(--card-shadow);
+            transition: background 0.3s, box-shadow 0.3s;
+        }
+        h1 { margin-top: 0; border-bottom: 2px solid var(--border-color); padding-bottom: 15px; }
+        
+        .setting-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .setting-row:last-child { border-bottom: none; }
+        
+        .setting-label { font-size: 18px; font-weight: 500; }
+        
+        /* Стили для выпадающего списка */
+        select {
+            padding: 10px 15px;
+            font-size: 16px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background-color: var(--bg-gradient);
+            color: var(--text-color);
+            cursor: pointer;
+            outline: none;
+        }
+        
+        .btn {
+            display: inline-block; background-color: var(--btn-bg); color: white;
+            padding: 12px 30px; text-decoration: none; border-radius: 30px;
+            margin-top: 30px; font-weight: bold; transition: background 0.3s, transform 0.2s;
+            border: none; cursor: pointer;
+        }
+        .btn:hover { background-color: var(--btn-hover); transform: translateY(-2px); }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <a href="/">Главная</a>
+        <a href="/about">О сайте</a>
+        <a href="/settings" style="color: var(--btn-bg);">Настройки</a>
+    </div>
+
+    <div class="container">
+        <h1>Настройки</h1>
+        
+        <div class="setting-row">
+            <span class="setting-label">Тема оформления</span>
+            <select id="theme-select">
+                <option value="light">Светлая</option>
+                <option value="dark">Темная</option>
+            </select>
+        </div>
+
+        <div style="text-align: center;">
+            <a href="/" class="btn">Вернуться на главную</a>
+        </div>
+    </div>
+
+    <script>
+        // 1. Проверяем сохраненную тему и применяем её
+        const currentTheme = localStorage.getItem('theme') || 'light';
+        document.body.classList.toggle('dark-theme', currentTheme === 'dark');
+        
+        // 2. Устанавливаем выбранное значение в выпадающем списке
+        document.getElementById('theme-select').value = currentTheme;
+
+        // 3. Слушаем изменения в списке
+        document.getElementById('theme-select').addEventListener('change', (e) => {
+            const newTheme = e.target.value;
+            
+            // Меняем класс на body
+            document.body.classList.toggle('dark-theme', newTheme === 'dark');
+            
+            // Сохраняем в память браузера
+            localStorage.setItem('theme', newTheme);
+        });
+    </script>
+</body>
+</html>
