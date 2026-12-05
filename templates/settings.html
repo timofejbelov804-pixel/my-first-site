@@ -76,7 +76,11 @@
             cursor: pointer;
             outline: none;
         }
-        
+                /* Исправляем цвета выпадающего списка */
+        select option {
+            background-color: var(--card-bg);
+            color: var(--text-color);
+        }
         .btn {
             display: inline-block; background-color: var(--btn-bg); color: white;
             padding: 12px 30px; text-decoration: none; border-radius: 30px;
