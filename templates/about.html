@@ -2,55 +2,74 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>О сайте</title>
     <style>
         body { 
             font-family: 'Segoe UI', Arial, sans-serif; 
-            background: linear-gradient(135deg, #1e1e2f 0%, #0f172a 100%);
-            color: #e2e8f0; 
-            margin: 0; padding: 0;
-            min-height: 100vh;
-            display: flex; flex-direction: column;
+            background-color: #0f172a; color: #e2e8f0; margin: 0; padding: 0;
+            display: flex; min-height: 100vh;
         }
-        .navbar {
-            background-color: rgba(0, 0, 0, 0.3);
-            padding: 20px; text-align: center;
-            display: flex; justify-content: center; gap: 30px;
-            border-bottom: 1px solid #334155;
+        .sidebar {
+            width: 260px; background-color: #1e293b; border-right: 1px solid #334155;
+            padding: 30px 20px; display: flex; flex-direction: column; gap: 10px;
+            position: fixed; height: 100vh; box-sizing: border-box;
         }
-        .navbar a {
-            color: #94a3b8; text-decoration: none;
-            font-weight: 600; font-size: 18px; transition: color 0.3s;
+        .sidebar-title {
+            color: #f8fafc; font-size: 22px; font-weight: bold; margin-bottom: 20px;
+            text-align: center; padding-bottom: 15px; border-bottom: 1px solid #334155;
         }
-        .navbar a:hover { color: #38bdf8; }
-        
-        .container {
-            max-width: 700px; margin: auto; background: #1e293b;
-            padding: 50px; border-radius: 20px; border: 1px solid #334155;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5); text-align: center;
+        .sidebar a {
+            color: #94a3b8; text-decoration: none; font-size: 16px; font-weight: 500;
+            padding: 12px 15px; border-radius: 8px; transition: background 0.2s, color 0.2s;
         }
-        h1 { color: #f8fafc; margin-bottom: 10px; }
+        .sidebar a:hover { background-color: #334155; color: #38bdf8; }
+        .sidebar a.active { background-color: #0ea5e9; color: white; }
+
+        .main-content {
+            margin-left: 260px; padding: 50px; width: 100%;
+            display: flex; justify-content: center; align-items: flex-start;
+        }
+        .card {
+            max-width: 650px; background: #1e293b; padding: 50px; border-radius: 16px; 
+            border: 1px solid #334155; box-shadow: 0 10px 30px rgba(0,0,0,0.5); 
+            text-align: center; width: 100%;
+        }
+        h1 { color: #f8fafc; margin-top: 0; }
         p { color: #94a3b8; line-height: 1.6; font-size: 18px; }
-        
         .btn {
             display: inline-block; background-color: #0ea5e9; color: white;
-            padding: 12px 30px; text-decoration: none; border-radius: 30px;
-            margin-top: 20px; font-weight: bold; transition: background 0.3s, transform 0.2s;
+            padding: 12px 30px; text-decoration: none; border-radius: 8px;
+            margin-top: 20px; font-weight: bold; transition: background 0.3s;
         }
-        .btn:hover { background-color: #0284c7; transform: translateY(-2px); }
+        .btn:hover { background-color: #0284c7; }
+
+        @media (max-width: 768px) {
+            body { flex-direction: column; }
+            .sidebar {
+                width: 100%; height: auto; position: relative;
+                flex-direction: row; overflow-x: auto; padding: 15px;
+            }
+            .sidebar-title { display: none; }
+            .main-content { margin-left: 0; padding: 20px; }
+        }
     </style>
 </head>
 <body>
-    <div class="navbar">
+    <div class="sidebar">
+        <div class="sidebar-title">Меню сайта</div>
         <a href="/">Главная</a>
-        <a href="/about">О сайте</a>
+        <a href="/about" class="active">О сайте</a>
+        <a href="/settings">Настройки</a>
     </div>
 
-    <div class="container">
-        <h1>О проекте</h1>
-        <p>Этот сайт создан в учебных целях для изучения Python и Flask.</p>
-        <p>Позже я добавлю сюда больше информации.</p>
-        <a href="/" class="btn">← На главную</a>
+    <div class="main-content">
+        <div class="card">
+            <h1>О проекте</h1>
+            <p>Этот сайт создан в учебных целях для изучения Python и Flask.</p>
+            <p>Я планирую добавить сюда больше страниц и функционала.</p>
+            <a href="/" class="btn">← На главную</a>
+        </div>
     </div>
 </body>
 </html>
