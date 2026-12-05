@@ -4,80 +4,54 @@
     <meta charset="UTF-8">
     <title>Мой сайт</title>
     <style>
-        :root {
-            --bg-gradient: linear-gradient(135deg, #00c6ff 0%, #0072ff 100%);
-            --text-color: #333;
-            --nav-bg: rgba(255, 255, 255, 0.1);
-            --nav-text: white;
-            --card-bg: #ffffff;
-            --btn-bg: #0072ff;
-            --btn-hover: #667eea;
-        }
-        body.dark-theme {
-            --bg-gradient: linear-gradient(135deg, #1e1e2f 0%, #0f172a 100%);
-            --text-color: #e2e8f0;
-            --nav-bg: rgba(0, 0, 0, 0.3);
-            --nav-text: #94a3b8;
-            --card-bg: #1e293b;
-            --btn-bg: #0ea5e9;
-            --btn-hover: #0284c7;
-        }
+        /* Строгая темная тема без переключателей */
         body { 
             font-family: 'Segoe UI', Arial, sans-serif; 
-            background: var(--bg-gradient);
-            color: var(--text-color); 
+            background: linear-gradient(135deg, #1e1e2f 0%, #0f172a 100%);
+            color: #e2e8f0; 
             margin: 0; padding: 0;
             min-height: 100vh;
             display: flex; flex-direction: column;
-            transition: background 0.3s, color 0.3s;
         }
         .navbar {
-            background-color: var(--nav-bg);
+            background-color: rgba(0, 0, 0, 0.3);
             padding: 20px; text-align: center;
             display: flex; justify-content: center; gap: 30px;
-            backdrop-filter: blur(5px); transition: background 0.3s;
+            border-bottom: 1px solid #334155;
         }
         .navbar a {
-            color: var(--nav-text); text-decoration: none;
+            color: #94a3b8; text-decoration: none;
             font-weight: 600; font-size: 18px; transition: color 0.3s;
         }
-        .navbar a:hover { color: #ffdd59; }
+        .navbar a:hover { color: #38bdf8; }
         
         .container {
-            max-width: 700px; margin: auto; background: var(--card-bg);
-            padding: 50px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-            text-align: center; transition: background 0.3s;
+            max-width: 700px; margin: auto; background: #1e293b;
+            padding: 50px; border-radius: 20px; border: 1px solid #334155;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5); text-align: center;
         }
-        h1 { margin-bottom: 10px; }
-        p { line-height: 1.6; font-size: 18px; }
+        h1 { color: #f8fafc; margin-bottom: 10px; }
+        p { color: #94a3b8; line-height: 1.6; font-size: 18px; }
         
         .btn {
-            display: inline-block; background-color: var(--btn-bg); color: white;
+            display: inline-block; background-color: #0ea5e9; color: white;
             padding: 12px 30px; text-decoration: none; border-radius: 30px;
             margin-top: 20px; font-weight: bold; transition: background 0.3s, transform 0.2s;
         }
-        .btn:hover { background-color: var(--btn-hover); transform: translateY(-2px); }
+        .btn:hover { background-color: #0284c7; transform: translateY(-2px); }
     </style>
 </head>
 <body>
     <div class="navbar">
         <a href="/">Главная</a>
         <a href="/about">О сайте</a>
-        <a href="/settings">Настройки</a>
     </div>
 
     <div class="container">
         <h1>Добро пожаловать! 👋</h1>
         <p>Это мой первый сайт, который я сделал на Python.</p>
-        <p>Зайдите в настройки, чтобы переключить тему.</p>
+        <p>Теперь он выполнен в строгом и стильном темном дизайне.</p>
         <a href="/about" class="btn">Узнать больше</a>
     </div>
-
-    <script>
-        const currentTheme = localStorage.getItem('theme') || 'light';
-        if (currentTheme === 'dark') {
-            document.body.classList.add('dark-theme');
-        }
-    </script>
 </body>
 </html>
