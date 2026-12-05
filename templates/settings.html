@@ -2,135 +2,74 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <title>Настройки сайта</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Настройки</title>
     <style>
-        :root {
-            --bg-gradient: linear-gradient(135deg, #e0eafc 0%, #cfdef3 100%);
-            --text-color: #333;
-            --nav-bg: rgba(255, 255, 255, 0.7);
-            --nav-text: #2c3e50;
-            --card-bg: #ffffff;
-            --card-shadow: rgba(0,0,0,0.1);
-            --btn-bg: #3498db;
-            --btn-hover: #2980b9;
-            --border-color: #ccc;
-        }
-        body.dark-theme {
-            --bg-gradient: linear-gradient(135deg, #1e1e2f 0%, #0f172a 100%);
-            --text-color: #e2e8f0;
-            --nav-bg: rgba(0, 0, 0, 0.3);
-            --nav-text: #94a3b8;
-            --card-bg: #1e293b;
-            --card-shadow: rgba(0,0,0,0.5);
-            --btn-bg: #0ea5e9;
-            --btn-hover: #0284c7;
-            --border-color: #475569;
-        }
         body { 
             font-family: 'Segoe UI', Arial, sans-serif; 
-            background: var(--bg-gradient);
-            color: var(--text-color); 
-            margin: 0; padding: 0;
-            min-height: 100vh;
-            display: flex; flex-direction: column;
-            transition: background 0.3s, color 0.3s;
+            background-color: #0f172a; color: #e2e8f0; margin: 0; padding: 0;
+            display: flex; min-height: 100vh;
         }
-        .navbar {
-            background-color: var(--nav-bg);
-            padding: 20px; text-align: center;
-            display: flex; justify-content: center; align-items: center; gap: 30px;
-            backdrop-filter: blur(5px); transition: background 0.3s;
+        .sidebar {
+            width: 260px; background-color: #1e293b; border-right: 1px solid #334155;
+            padding: 30px 20px; display: flex; flex-direction: column; gap: 10px;
+            position: fixed; height: 100vh; box-sizing: border-box;
         }
-        .navbar a {
-            color: var(--nav-text); text-decoration: none;
-            font-weight: 600; font-size: 18px; transition: color 0.3s;
+        .sidebar-title {
+            color: #f8fafc; font-size: 22px; font-weight: bold; margin-bottom: 20px;
+            text-align: center; padding-bottom: 15px; border-bottom: 1px solid #334155;
         }
-        .navbar a:hover { color: var(--btn-bg); }
-        
-        .container {
-            max-width: 700px; margin: auto; background: var(--card-bg);
-            padding: 40px 50px; border-radius: 20px; box-shadow: 0 10px 30px var(--card-shadow);
-            transition: background 0.3s, box-shadow 0.3s;
+        .sidebar a {
+            color: #94a3b8; text-decoration: none; font-size: 16px; font-weight: 500;
+            padding: 12px 15px; border-radius: 8px; transition: background 0.2s, color 0.2s;
         }
-        h1 { margin-top: 0; border-bottom: 2px solid var(--border-color); padding-bottom: 15px; }
-        
-        .setting-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 20px 0;
-            border-bottom: 1px solid var(--border-color);
+        .sidebar a:hover { background-color: #334155; color: #38bdf8; }
+        .sidebar a.active { background-color: #0ea5e9; color: white; }
+
+        .main-content {
+            margin-left: 260px; padding: 50px; width: 100%;
+            display: flex; justify-content: center; align-items: flex-start;
         }
-        .setting-row:last-child { border-bottom: none; }
-        
-        .setting-label { font-size: 18px; font-weight: 500; }
-        
-        /* Стили для выпадающего списка */
-        select {
-            padding: 10px 15px;
-            font-size: 16px;
-            border-radius: 8px;
-            border: 1px solid var(--border-color);
-            background-color: var(--bg-gradient);
-            color: var(--text-color);
-            cursor: pointer;
-            outline: none;
+        .card {
+            max-width: 650px; background: #1e293b; padding: 50px; border-radius: 16px; 
+            border: 1px solid #334155; box-shadow: 0 10px 30px rgba(0,0,0,0.5); 
+            text-align: center; width: 100%;
         }
-                /* Исправляем цвета выпадающего списка */
-        select option {
-            background-color: var(--card-bg);
-            color: var(--text-color);
-        }
+        h1 { color: #f8fafc; margin-top: 0; }
+        p { color: #94a3b8; line-height: 1.6; font-size: 18px; }
         .btn {
-            display: inline-block; background-color: var(--btn-bg); color: white;
-            padding: 12px 30px; text-decoration: none; border-radius: 30px;
-            margin-top: 30px; font-weight: bold; transition: background 0.3s, transform 0.2s;
-            border: none; cursor: pointer;
+            display: inline-block; background-color: #0ea5e9; color: white;
+            padding: 12px 30px; text-decoration: none; border-radius: 8px;
+            margin-top: 20px; font-weight: bold; transition: background 0.3s;
         }
-        .btn:hover { background-color: var(--btn-hover); transform: translateY(-2px); }
+        .btn:hover { background-color: #0284c7; }
+
+        @media (max-width: 768px) {
+            body { flex-direction: column; }
+            .sidebar {
+                width: 100%; height: auto; position: relative;
+                flex-direction: row; overflow-x: auto; padding: 15px;
+            }
+            .sidebar-title { display: none; }
+            .main-content { margin-left: 0; padding: 20px; }
+        }
     </style>
 </head>
 <body>
-    <div class="navbar">
+    <div class="sidebar">
+        <div class="sidebar-title">Меню сайта</div>
         <a href="/">Главная</a>
         <a href="/about">О сайте</a>
-        <a href="/settings" style="color: var(--btn-bg);">Настройки</a>
+        <a href="/settings" class="active">Настройки</a>
     </div>
 
-    <div class="container">
-        <h1>Настройки</h1>
-        
-        <div class="setting-row">
-            <span class="setting-label">Тема оформления</span>
-            <select id="theme-select">
-                <option value="light">Светлая</option>
-                <option value="dark">Темная</option>
-            </select>
-        </div>
-
-        <div style="text-align: center;">
+    <div class="main-content">
+        <div class="card">
+            <h1>Настройки</h1>
+            <p>Сейчас сайт работает в стильной темной теме. </p>
+            <p>Добавление светлой темы находится в разработке.</p>
             <a href="/" class="btn">Вернуться на главную</a>
         </div>
     </div>
-
-    <script>
-        // 1. Проверяем сохраненную тему и применяем её
-        const currentTheme = localStorage.getItem('theme') || 'light';
-        document.body.classList.toggle('dark-theme', currentTheme === 'dark');
-        
-        // 2. Устанавливаем выбранное значение в выпадающем списке
-        document.getElementById('theme-select').value = currentTheme;
-
-        // 3. Слушаем изменения в списке
-        document.getElementById('theme-select').addEventListener('change', (e) => {
-            const newTheme = e.target.value;
-            
-            // Меняем класс на body
-            document.body.classList.toggle('dark-theme', newTheme === 'dark');
-            
-            // Сохраняем в память браузера
-            localStorage.setItem('theme', newTheme);
-        });
-    </script>
 </body>
 </html>
