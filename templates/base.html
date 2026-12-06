@@ -115,6 +115,25 @@
             font-family: monospace; font-size: 22px; color: #38bdf8;
             word-break: break-all;
         }
+                /* Адаптация для телефонов */
+        @media (max-width: 600px) {
+            .top-nav {
+                padding: 15px 10px; /* Уменьшаем отступы меню */
+                gap: 10px;
+            }
+            .nav-btn {
+                padding: 8px 15px; /* Делаем кнопки меньше */
+                font-size: 14px;
+            }
+            .container {
+                padding: 10px;
+            }
+            .card {
+                padding: 25px 20px; /* Уменьшаем отступы внутри карточки */
+            }
+            h1 { font-size: 24px; } /* Уменьшаем заголовок */
+            p { font-size: 16px; margin-bottom: 20px; } /* Уменьшаем текст */
+        }
     </style>
 </head>
 <body>
