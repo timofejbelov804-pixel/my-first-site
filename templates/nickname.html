@@ -17,15 +17,15 @@
             </div>
 
             <!-- Выбор стиля -->
-            <div class="form-group">
-                <select name="style" style="width: 100%; padding: 12px; border-radius: 12px; border: 1px solid #475569; background-color: #0f172a; color: white; font-size: 16px; outline: none; cursor: pointer; margin-bottom: 15px;">
+            <div class="form-group style-select-group">
+                <select name="style" style="width: 100%; padding: 12px; border-radius: 12px; border: 1px solid #475569; background-color: #0f172a; color: white; font-size: 16px; outline: none; cursor: pointer;">
                     <option value="fantasy">⚔️ Фэнтези (Fantasy)</option>
                     <option value="space">🚀 Космос (Space)</option>
                     <option value="hacker">💻 Хакер (Hacker)</option>
                 </select>
             </div>
             
-            <button type="submit" class="btn">Сгенерировать ник</button>
+            <button type="submit" class="btn" style="margin-top: 10px;">Сгенерировать ник</button>
         </form>
 
         {% if nickname %}
@@ -35,4 +35,19 @@
         </div>
         {% endif %}
     </div>
+
+    <!-- Стили для разных экранов -->
+    <style>
+        /* По умолчанию (для компьютеров) делаем большой отступ, чтобы список не закрывал кнопку */
+        .style-select-group {
+            margin-bottom: 45px; 
+        }
+
+        /* Для телефонов (ширина экрана до 600px) делаем отступ маленьким и аккуратным */
+        @media (max-width: 600px) {
+            .style-select-group {
+                margin-bottom: 20px;
+            }
+        }
+    </style>
 {% endblock %}
