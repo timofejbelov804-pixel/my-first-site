@@ -111,7 +111,7 @@ def nickname():
             adj = random.choice(adjectives_ru.get(style, adjectives_ru['fantasy']))
             noun = random.choice(nouns_ru.get(style, nouns_ru['fantasy']))
         
-        space = ' ' if lang == 'en' else ''
+     space = ''
         number = random.randint(1, 99)
         generated_nick = f"{adj}{space}{noun}{number}"
 
