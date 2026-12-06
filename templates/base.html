@@ -115,38 +115,54 @@
             font-family: monospace; font-size: 22px; color: #38bdf8;
             word-break: break-all;
         }
-                     /* Адаптация для телефонов */
+                           /* Адаптация для телефонов */
         @media (max-width: 600px) {
             .top-nav {
                 padding: 15px 10px;
-                gap: 8px;
+                gap: 10px;
                 flex-wrap: wrap;
                 justify-content: center;
             }
             
+            /* Увеличиваем кнопки меню */
             .nav-btn {
-                padding: 8px 12px;
-                font-size: 13px;
+                padding: 12px 18px;
+                font-size: 15px;
+                border-radius: 25px;
             }
             
             .container {
-                padding: 10px 5px; /* Уменьшаем отступы по бокам, чтобы карточка была шире */
+                padding: 10px 10px;
             }
             
             .card {
-                padding: 30px 15px; /* Внутри карточки оставляем место для текста */
+                padding: 30px 20px;
                 border-radius: 16px;
             }
             
             h1 { 
-                font-size: 26px; /* Делаем заголовок крупнее */
+                font-size: 26px;
                 margin-bottom: 15px;
             }
             
             p { 
-                font-size: 17px; /* Делаем основной текст крупнее и читабельнее */
+                font-size: 17px;
                 line-height: 1.5;
-                margin-bottom: 15px; 
+                margin-bottom: 20px; 
+            }
+
+            /* Увеличиваем главные кнопки действий (Сгенерировать и т.д.) */
+            .btn {
+                padding: 16px 20px;
+                font-size: 18px;
+                border-radius: 12px;
+                margin-top: 20px;
+            }
+
+            /* Увеличиваем поля ввода */
+            input[type="number"] {
+                padding: 16px;
+                font-size: 20px;
             }
         }
         }
