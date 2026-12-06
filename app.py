@@ -3,7 +3,6 @@ import random
 import string
 
 app = Flask(__name__)
-# Секретный ключ нужен для работы игры (чтобы сервер запоминал число)
 app.secret_key = 'super_secret_key_12345'
 
 @app.route('/')
@@ -18,21 +17,13 @@ def about():
 @app.route('/password', methods=['GET', 'POST'])
 def password():
     generated_password = ""
-    
     if request.method == 'POST':
         length_str = request.form.get('length', '16')
-        
-        if not length_str:
-            length = 16
-        else:
-            length = int(length_str)
-            
+        length = int(length_str) if length_str else 16
         if length < 6: length = 6
         if length > 64: length = 64
-            
         characters = string.ascii_letters + string.digits + "!@#$%^&*"
         generated_password = ''.join(random.choice(characters) for i in range(length))
-        
     return render_template('password.html', password=generated_password)
 
 # --- ИГРА "УГАДАЙ ЧИСЛО" ---
@@ -40,7 +31,6 @@ def password():
 def game():
     message = ""
     is_win = False
-    
     if 'secret_number' not in session:
         session['secret_number'] = random.randint(1, 100)
         session['attempts'] = 0
@@ -50,7 +40,6 @@ def game():
             guess = int(request.form.get('guess', 0))
             session['attempts'] += 1
             secret = session['secret_number']
-            
             if guess < secret:
                 message = "📉 Мое число больше!"
             elif guess > secret:
@@ -62,26 +51,22 @@ def game():
                 session.pop('attempts', None)
         except ValueError:
             message = "Введи нормальное число!"
-
     return render_template('game.html', message=message, is_win=is_win, attempts=session.get('attempts', 0))
-
 
 # --- ГЕНЕРАТОР НИКНЕЙМОВ ---
 @app.route('/nickname', methods=['GET', 'POST'])
 def nickname():
     generated_nick = ""
-    selected_lang = "ru"     # Значения по умолчанию
-    selected_style = "fantasy" # Значения по умолчанию
+    selected_lang = "ru"
+    selected_style = "fantasy"
     
     if request.method == 'POST':
         style = request.form.get('style', 'fantasy')
         lang = request.form.get('lang', 'ru')
         
-        # Сохраняем выбор пользователя, чтобы передать его в HTML
         selected_lang = lang
         selected_style = style
         
-        # ... (дальше идет ваш код со словарями, он не меняется) ...
         adjectives_ru = {
             'fantasy': ['Темный', 'Огненный', 'Ледяной', 'Древний', 'Магический', 'Кровавый', 'Серебряный', 'Проклятый'],
             'space': ['Космический', 'Звездный', 'Лунный', 'Туманный', 'Сверхновый', 'Галактический', 'Метеоритный'],
@@ -111,12 +96,39 @@ def nickname():
             adj = random.choice(adjectives_ru.get(style, adjectives_ru['fantasy']))
             noun = random.choice(nouns_ru.get(style, nouns_ru['fantasy']))
         
-     space = ''
+        # УБРАЛИ ПРОБЕЛ (теперь всегда слитно)
+        space = ''
         number = random.randint(1, 99)
         generated_nick = f"{adj}{space}{noun}{number}"
 
-    # Передаем selected_lang и selected_style в HTML
     return render_template('nickname.html', nickname=generated_nick, selected_lang=selected_lang, selected_style=selected_style)
+
+# --- КОПИЛКА МЕЧТЫ (если вы ее оставляли) ---
+@app.route('/savings', methods=['GET', 'POST'])
+def savings():
+    goal = 0
+    current = 0
+    percent = 0
+    message = ""
+    is_complete = False
+
+    if request.method == 'POST':
+        try:
+            goal = float(request.form.get('goal', 0))
+            current = float(request.form.get('current', 0))
+            if goal > 0:
+                percent = (current / goal) * 100
+                if percent > 100: percent = 100
+                if current >= goal:
+                    message = "🎉 Поздравляю! Вы накопили на свою мечту!"
+                    is_complete = True
+                else:
+                    message = f"Вам осталось накопить: {goal - current:.2f} руб."
+            else:
+                message = "Цель должна быть больше нуля."
+        except ValueError:
+            message = "Пожалуйста, введите числа."
+    return render_template('savings.html', goal=goal, current=current, percent=round(percent, 1), message=message, is_complete=is_complete)
 
 if __name__ == '__main__':
     app.run(debug=True)
