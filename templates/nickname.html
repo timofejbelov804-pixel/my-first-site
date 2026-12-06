@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}Генератор никнеймов{% endblock %}
+
+{% block content %}
+    <div class="card">
+        <h1>Генератор никнеймов 🎭</h1>
+        <p>Выберите стиль, и я придумаю вам крутой ник!</p>
+        
+        <form method="POST" action="/nickname">
+            <div class="form-group">
+                <select name="style" style="width: 100%; padding: 15px; border-radius: 12px; border: 1px solid #475569; background-color: #0f172a; color: white; font-size: 18px; outline: none; cursor: pointer; margin-bottom: 15px;">
+                    <option value="fantasy">⚔️ Фэнтези</option>
+                    <option value="space">🚀 Космос</option>
+                    <option value="hacker">💻 Хакер</option>
+                </select>
+            </div>
+            <button type="submit" class="btn">Сгенерировать ник</button>
+        </form>
+
+        {% if nickname %}
+        <div class="result-box">
+            <div style="font-size: 16px; color: #94a3b8; margin-bottom: 10px;">Ваш никнейм:</div>
+            <strong style="font-size: 28px;">{{ nickname }}</strong>
+        </div>
+        {% endif %}
+    </div>
+{% endblock %}
