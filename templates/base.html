@@ -115,29 +115,20 @@
             font-family: monospace; font-size: 22px; color: #38bdf8;
             word-break: break-all;
         }
-                    /* Адаптация для телефонов */
+                           /* Адаптация для телефонов */
         @media (max-width: 600px) {
             .top-nav {
-                display: grid; /* Включаем сетку */
-                grid-template-columns: 1fr 1fr; /* Две равные колонки */
-                gap: 10px; /* Отступы между кнопками */
-                padding: 15px 10px;
-                justify-items: center; /* Центрируем кнопки внутри ячеек */
+                padding: 10px 5px;
+                gap: 8px;
+                flex-wrap: wrap; /* Возвращаем обычный перенос */
+                justify-content: center;
             }
             
-            /* Делаем кнопки одинаковой ширины */
+            /* Возвращаем обычные размеры кнопок */
             .nav-btn {
-                width: 100%;
-                text-align: center;
-                padding: 10px 5px;
-                font-size: 13px; /* Чуть уменьшаем шрифт, чтобы длинные слова влезали */
-                box-sizing: border-box;
-            }
-
-            /* Последняя кнопка (О сайте) будет одна в ряду, ставим её по центру */
-            .nav-btn:last-child {
-                grid-column: span 2;
-                max-width: 50%; /* Чтобы она не растягивалась на весь экран */
+                padding: 10px 12px;
+                font-size: 13px; 
+                border-radius: 20px;
             }
             
             .container {
@@ -150,7 +141,7 @@
             }
             
             h1 { 
-                font-size: 22px; 
+                font-size: 22px;
                 margin-bottom: 15px;
             }
             
