@@ -14,6 +14,7 @@ def home():
 def about():
     return render_template('about.html')
 
+# --- ГЕНЕРАТОР ПАРОЛЕЙ ---
 @app.route('/password', methods=['GET', 'POST'])
 def password():
     generated_password = ""
@@ -40,7 +41,6 @@ def game():
     message = ""
     is_win = False
     
-    # Если пользователь зашел впервые, загадываем число
     if 'secret_number' not in session:
         session['secret_number'] = random.randint(1, 100)
         session['attempts'] = 0
@@ -58,13 +58,44 @@ def game():
             else:
                 is_win = True
                 message = f"🎉 Победа! Ты угадал число {secret} за {session['attempts']} попыток!"
-                # Очищаем сессию, чтобы в следующий раз загадать новое число
                 session.pop('secret_number', None)
                 session.pop('attempts', None)
         except ValueError:
             message = "Введи нормальное число!"
 
     return render_template('game.html', message=message, is_win=is_win, attempts=session.get('attempts', 0))
+
+# --- КОПИЛКА МЕЧТЫ ---
+@app.route('/savings', methods=['GET', 'POST'])
+def savings():
+    goal = 0
+    current = 0
+    percent = 0
+    message = ""
+    is_complete = False
+
+    if request.method == 'POST':
+        try:
+            goal = float(request.form.get('goal', 0))
+            current = float(request.form.get('current', 0))
+            
+            if goal > 0:
+                percent = (current / goal) * 100
+                if percent > 100:
+                    percent = 100
+                
+                if current >= goal:
+                    message = "🎉 Поздравляю! Вы накопили на свою мечту!"
+                    is_complete = True
+                else:
+                    message = f"Вам осталось накопить: {goal - current:.2f} руб."
+            else:
+                message = "Цель должна быть больше нуля."
+        except ValueError:
+            message = "Пожалуйста, введите числа."
+
+    return render_template('savings.html', goal=goal, current=current, percent=round(percent, 1), message=message, is_complete=is_complete)
+
 # --- ГЕНЕРАТОР НИКНЕЙМОВ ---
 @app.route('/nickname', methods=['GET', 'POST'])
 def nickname():
@@ -72,29 +103,44 @@ def nickname():
     
     if request.method == 'POST':
         style = request.form.get('style', 'fantasy')
+        lang = request.form.get('lang', 'ru')
         
-        # Списки слов для разных стилей
-        adjectives = {
+        # Русский язык
+        adjectives_ru = {
             'fantasy': ['Темный', 'Огненный', 'Ледяной', 'Древний', 'Магический', 'Кровавый', 'Серебряный', 'Проклятый'],
             'space': ['Космический', 'Звездный', 'Лунный', 'Туманный', 'Сверхновый', 'Галактический', 'Метеоритный'],
             'hacker': ['Цифровой', 'Теневой', 'Нулевой', 'Бинарный', 'Анонимный', 'Кибер', 'Скрытый', 'Хакерский']
         }
-        
-        nouns = {
+        nouns_ru = {
             'fantasy': ['Рыцарь', 'Дракон', 'Маг', 'Волк', 'Орк', 'Эльф', 'Вампир', 'Клинок', 'Титан'],
             'space': ['Странник', 'Пилот', 'Астронавт', 'Комета', 'Спутник', 'Марсоход', 'Пришелец', 'Космонавт'],
             'hacker': ['Код', 'Ноль', 'Вирус', 'Питон', 'Скрипт', 'Файрвол', 'Хакер', 'Аноним', 'Терминал']
         }
+
+        # Английский язык
+        adjectives_en = {
+            'fantasy': ['Dark', 'Fire', 'Ice', 'Ancient', 'Magic', 'Blood', 'Silver', 'Cursed', 'Shadow'],
+            'space': ['Cosmic', 'Star', 'Lunar', 'Nebula', 'Supernova', 'Galactic', 'Meteor', 'Astro'],
+            'hacker': ['Cyber', 'Shadow', 'Zero', 'Binary', 'Anonymous', 'Dark', 'Hidden', 'Hacker']
+        }
+        nouns_en = {
+            'fantasy': ['Knight', 'Dragon', 'Mage', 'Wolf', 'Orc', 'Elf', 'Vampire', 'Blade', 'Titan'],
+            'space': ['Wanderer', 'Pilot', 'Astronaut', 'Comet', 'Satellite', 'Rover', 'Alien', 'Cosmonaut'],
+            'hacker': ['Code', 'Zero', 'Virus', 'Python', 'Script', 'Firewall', 'Hacker', 'Anon', 'Terminal']
+        }
         
-        # Выбираем случайное прилагательное и существительное
-        adj = random.choice(adjectives.get(style, adjectives['fantasy']))
-        noun = random.choice(nouns.get(style, nouns['fantasy']))
+        if lang == 'en':
+            adj = random.choice(adjectives_en.get(style, adjectives_en['fantasy']))
+            noun = random.choice(nouns_en.get(style, nouns_en['fantasy']))
+        else:
+            adj = random.choice(adjectives_ru.get(style, adjectives_ru['fantasy']))
+            noun = random.choice(nouns_ru.get(style, nouns_ru['fantasy']))
         
-        # Иногда добавляем число в конец для уникальности
+        space = ' ' if lang == 'en' else ''
         number = random.randint(1, 99)
-        
-        generated_nick = f"{adj}{noun}{number}"
+        generated_nick = f"{adj}{space}{noun}{number}"
 
     return render_template('nickname.html', nickname=generated_nick)
+
 if __name__ == '__main__':
     app.run(debug=True)
