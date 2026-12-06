@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Мое приложение{% endblock %}</title>
+    <style>
+        body { 
+            font-family: 'Segoe UI', Arial, sans-serif; 
+            background: linear-gradient(135deg, #0f172a 0%, #1e1e2f 100%);
+            color: #e2e8f0; 
+            margin: 0; padding: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        /* Верхнее меню (кнопки) */
+        .top-nav {
+            display: flex;
+            gap: 15px;
+            padding: 30px 20px;
+            width: 100%;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .nav-btn {
+            background-color: #1e293b;
+            color: #94a3b8;
+            text-decoration: none;
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 16px;
+            border: 1px solid #334155;
+            transition: all 0.3s;
+        }
+        
+        .nav-btn:hover {
+            background-color: #334155;
+            color: #38bdf8;
+            transform: translateY(-2px);
+        }
+        
+        .nav-btn.active {
+            background-color: #0ea5e9;
+            color: white;
+            border-color: #0ea5e9;
+            box-shadow: 0 0 15px rgba(14, 165, 233, 0.4);
+        }
+
+        /* Основной блок по центру */
+        .container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .card {
+            max-width: 600px; 
+            background: #1e293b;
+            padding: 50px; 
+            border-radius: 20px; 
+            border: 1px solid #334155;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5); 
+            text-align: center; 
+            width: 100%;
+            box-sizing: border-box;
+        }
+        
+        h1 { color: #f8fafc; margin-top: 0; font-size: 32px; }
+        p { color: #94a3b8; line-height: 1.6; font-size: 18px; margin-bottom: 30px; }
+        
+        /* Общие стили для форм и кнопок внутри карточек */
+        .form-group { margin: 20px 0; }
+        input[type="number"] {
+            width: 100%; padding: 15px; border-radius: 12px;
+            border: 1px solid #475569; background-color: #0f172a; color: white;
+            font-size: 24px; text-align: center; box-sizing: border-box; outline: none;
+            transition: border 0.3s;
+        }
+        input[type="number"]:focus { border-color: #0ea5e9; }
+        input::-webkit-outer-spin-button, input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+        input[type=number] { -moz-appearance: textfield; }
+        
+        .btn {
+            display: inline-block; background-color: #0ea5e9; color: white;
+            padding: 16px 30px; text-decoration: none; border-radius: 12px;
+            font-weight: bold; transition: background 0.3s; border: none; 
+            cursor: pointer; font-size: 18px; width: 100%;
+        }
+        .btn:hover { background-color: #0284c7; }
+
+        .result-box {
+            margin-top: 30px; padding: 20px; background-color: #0f172a;
+            border: 2px dashed #0ea5e9; border-radius: 12px;
+            font-family: monospace; font-size: 22px; color: #38bdf8;
+            word-break: break-all;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Верхнее меню с кнопками -->
+    <div class="top-nav">
+        <a href="/" class="nav-btn {% if request.path == '/' %}active{% endif %}">Главная</a>
+        <a href="/game" class="nav-btn {% if request.path == '/game' %}active{% endif %}">🎮 Игра</a>
+        <a href="/password" class="nav-btn {% if request.path == '/password' %}active{% endif %}">🔐 Пароли</a>
+        <a href="/about" class="nav-btn {% if request.path == '/about' %}active{% endif %}">О сайте</a>
+    </div>
+
+    <!-- Тут будет отображаться контент конкретной страницы -->
+    <div class="container">
+        {% block content %}{% endblock %}
+    </div>
+
+</body>
+</html>
