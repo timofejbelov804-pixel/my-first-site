@@ -4,8 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}Мой сайт{% endblock %}</title>
-    <style>
-        html, body { overflow: hidden; }
+        <style>
         body { 
             font-family: 'Segoe UI', Arial, sans-serif; 
             background: linear-gradient(135deg, #0f172a 0%, #1e1e2f 100%);
@@ -16,21 +15,7 @@
             flex-direction: column;
             align-items: center;
         }
-                /* Убираем стандартные белые полосы и делаем их темными */
-        ::-webkit-scrollbar {
-            width: 10px;
-            height: 10px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #0f172a; 
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #334155; 
-            border-radius: 5px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #475569; 
-        }
+        
         .top-nav {
             display: flex;
             gap: 15px;
@@ -48,8 +33,9 @@
             border-radius: 30px;
             font-weight: 600;
             font-size: 16px;
-            border: 1px solid #334155;
+            border: none; /* УБРАЛИ РАМКУ */
             transition: all 0.3s;
+            outline: none;
         }
         
         .nav-btn:hover {
@@ -61,7 +47,6 @@
         .nav-btn.active {
             background-color: #0ea5e9;
             color: white;
-            border-color: #0ea5e9;
             box-shadow: 0 0 15px rgba(14, 165, 233, 0.4);
         }
 
@@ -80,7 +65,7 @@
             background: #1e293b;
             padding: 50px; 
             border-radius: 20px; 
-            border: 1px solid #334155;
+            border: none; /* УБРАЛИ РАМКУ */
             box-shadow: 0 10px 40px rgba(0,0,0,0.5); 
             text-align: center; 
             width: 100%;
@@ -91,13 +76,19 @@
         p { color: #94a3b8; line-height: 1.6; font-size: 18px; margin-bottom: 30px; }
         
         .form-group { margin: 20px 0; }
+        
         input[type="number"] {
             width: 100%; padding: 15px; border-radius: 12px;
-            border: 1px solid #475569; background-color: #0f172a; color: white;
+            border: none; /* УБРАЛИ РАМКУ */
+            background-color: #0f172a; color: white;
             font-size: 24px; text-align: center; box-sizing: border-box; outline: none;
-            transition: border 0.3s;
+            transition: background 0.3s;
         }
-        input[type="number"]:focus { border-color: #0ea5e9; }
+        
+        input[type="number"]:focus { 
+            background-color: #1a253a; /* Легкая подсветка при клике вместо рамки */
+        }
+        
         input::-webkit-outer-spin-button, input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
         input[type=number] { -moz-appearance: textfield; }
         
@@ -111,33 +102,25 @@
 
         .result-box {
             margin-top: 30px; padding: 20px; background-color: #0f172a;
-            border: 2px dashed #0ea5e9; border-radius: 12px;
+            border: none; /* УБРАЛИ ПУНКТИР */
+            border-radius: 12px;
             font-family: monospace; font-size: 22px; color: #38bdf8;
             word-break: break-all;
         }
-                           /* Адаптация для телефонов */
+
+        /* Адаптация для телефонов */
         @media (max-width: 600px) {
             .top-nav {
-                display: grid; /* Включаем сетку */
-                grid-template-columns: 1fr 1fr; /* Две равные колонки */
-                gap: 10px; /* Отступы между кнопками */
-                padding: 15px 10px;
-                justify-items: center; /* Центрируем кнопки внутри ячеек */
+                padding: 10px 5px;
+                gap: 8px;
+                flex-wrap: wrap; 
+                justify-content: center;
             }
             
-            /* Делаем кнопки одинаковой ширины */
             .nav-btn {
-                width: 100%;
-                text-align: center;
-                padding: 10px 5px;
-                font-size: 13px; /* Чуть уменьшаем шрифт, чтобы длинные слова влезали */
-                box-sizing: border-box;
-            }
-
-            /* Последняя кнопка (О сайте) будет одна в ряду, ставим её по центру */
-            .nav-btn:last-child {
-                grid-column: span 2;
-                max-width: 50%; /* Чтобы она не растягивалась на весь экран */
+                padding: 10px 12px;
+                font-size: 13px; 
+                border-radius: 20px;
             }
             
             .container {
@@ -150,7 +133,7 @@
             }
             
             h1 { 
-                font-size: 22px; 
+                font-size: 22px;
                 margin-bottom: 15px;
             }
             
@@ -165,17 +148,15 @@
                 font-size: 16px;
                 border-radius: 12px;
             }
-                        /* Уменьшаем шрифт в блоке результата на телефоне */
+
             .result-box {
-                font-size: 18px; /* Было 22px, делаем чуть меньше */
+                font-size: 18px; 
                 padding: 15px 10px;
             }
             
-            /* И на всякий случай принудительно разрешаем перенос */
             .result-box strong {
                 word-break: break-all;
             }
-        }
         }
     </style>
 </head>
