@@ -115,54 +115,46 @@
             font-family: monospace; font-size: 22px; color: #38bdf8;
             word-break: break-all;
         }
-                           /* Адаптация для телефонов */
+                                   /* Адаптация для телефонов */
         @media (max-width: 600px) {
             .top-nav {
-                padding: 15px 10px;
-                gap: 10px;
+                padding: 10px 5px;
+                gap: 6px; /* Уменьшили расстояние между кнопками */
                 flex-wrap: wrap;
                 justify-content: center;
             }
             
-            /* Увеличиваем кнопки меню */
+            /* Уменьшаем отступы внутри кнопок, чтобы они лучше влезали */
             .nav-btn {
-                padding: 12px 18px;
-                font-size: 15px;
-                border-radius: 25px;
+                padding: 10px 12px;
+                font-size: 13px; 
+                border-radius: 20px;
             }
             
             .container {
-                padding: 10px 10px;
+                padding: 10px;
             }
             
             .card {
-                padding: 30px 20px;
+                padding: 25px 15px;
                 border-radius: 16px;
             }
             
             h1 { 
-                font-size: 26px;
+                font-size: 22px; /* Уменьшили заголовок, чтобы он влезал в одну строку */
                 margin-bottom: 15px;
             }
             
             p { 
-                font-size: 17px;
+                font-size: 15px;
                 line-height: 1.5;
                 margin-bottom: 20px; 
             }
 
-            /* Увеличиваем главные кнопки действий (Сгенерировать и т.д.) */
             .btn {
-                padding: 16px 20px;
-                font-size: 18px;
+                padding: 14px 20px;
+                font-size: 16px;
                 border-radius: 12px;
-                margin-top: 20px;
-            }
-
-            /* Увеличиваем поля ввода */
-            input[type="number"] {
-                padding: 16px;
-                font-size: 20px;
             }
         }
         }
