@@ -18,25 +18,24 @@ def settings():
 
 @app.route('/password', methods=['GET', 'POST'])
 def password():
-    generated_password = None
+    generated_password = ""
     
     if request.method == 'POST':
-        try:
-            # Берем длину из формы, если пусто - ставим 16
-            length_str = request.form.get('length', '16')
+        length_str = request.form.get('length', '16')
+        
+        # Если поле пустое, ставим 16
+        if not length_str:
+            length = 16
+        else:
             length = int(length_str)
             
-            # Ограничиваем длину, чтобы не сломать сервер
-            if length < 6: length = 6
-            if length > 64: length = 64
+        # Ограничиваем длину от 6 до 64
+        if length < 6: length = 6
+        if length > 64: length = 64
             
-            # Символы для пароля
-            characters = string.ascii_letters + string.digits + "!@#$%^&*"
-            generated_password = ''.join(random.choice(characters) for i in range(length))
-        except Exception as e:
-            # Если произошла ошибка, просто ничего не генерируем
-            print(f"Ошибка: {e}")
-            
+        characters = string.ascii_letters + string.digits + "!@#$%^&*"
+        generated_password = ''.join(random.choice(characters) for i in range(length))
+        
     return render_template('password.html', password=generated_password)
 
 if __name__ == '__main__':
