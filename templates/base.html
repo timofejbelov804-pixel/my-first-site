@@ -15,7 +15,26 @@
             flex-direction: column;
             align-items: center;
         }
+                /* Убираем стандартные полосы прокрутки и делаем их темными */
+        ::-webkit-scrollbar {
+            width: 10px;
+            height: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155; 
+            border-radius: 5px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #475569; 
+        }
         
+        /* Убираем горизонтальную прокрутку, которая создает полосу снизу */
+        html, body {
+            overflow-x: hidden;
+        }
         .top-nav {
             display: flex;
             gap: 15px;
