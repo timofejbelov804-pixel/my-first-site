@@ -16,23 +16,27 @@ def about():
 def settings():
     return render_template('settings.html')
 
-# Новая страница с генератором
 @app.route('/password', methods=['GET', 'POST'])
 def password():
     generated_password = None
     
-    # Если пользователь нажал кнопку (отправил форму)
     if request.method == 'POST':
-        # Получаем длину пароля из формы
-        length = int(request.form.get('length', 16))
-        
-        # Набор символов для пароля (буквы верхний/нижний регистр + цифры)
-        characters = string.ascii_letters + string.digits + "!@#$%^&*"
-        
-        # Генерируем пароль нужной длины
-        generated_password = ''.join(random.choice(characters) for i in range(length))
-        
-    # Отправляем страницу, передавая ей сгенерированный пароль (если он есть)
+        try:
+            # Берем длину из формы, если пусто - ставим 16
+            length_str = request.form.get('length', '16')
+            length = int(length_str)
+            
+            # Ограничиваем длину, чтобы не сломать сервер
+            if length < 6: length = 6
+            if length > 64: length = 64
+            
+            # Символы для пароля
+            characters = string.ascii_letters + string.digits + "!@#$%^&*"
+            generated_password = ''.join(random.choice(characters) for i in range(length))
+        except Exception as e:
+            # Если произошла ошибка, просто ничего не генерируем
+            print(f"Ошибка: {e}")
+            
     return render_template('password.html', password=generated_password)
 
 if __name__ == '__main__':
