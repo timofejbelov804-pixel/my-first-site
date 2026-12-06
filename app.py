@@ -1,8 +1,10 @@
-from flask import Flask, render_template, request
+from flask import Flask, render_template, request, session
 import random
 import string
 
 app = Flask(__name__)
+# Секретный ключ нужен для работы игры (чтобы сервер запоминал число)
+app.secret_key = 'super_secret_key_12345'
 
 @app.route('/')
 def home():
@@ -12,10 +14,6 @@ def home():
 def about():
     return render_template('about.html')
 
-@app.route('/settings')
-def settings():
-    return render_template('settings.html')
-
 @app.route('/password', methods=['GET', 'POST'])
 def password():
     generated_password = ""
@@ -23,13 +21,11 @@ def password():
     if request.method == 'POST':
         length_str = request.form.get('length', '16')
         
-        # Если поле пустое, ставим 16
         if not length_str:
             length = 16
         else:
             length = int(length_str)
             
-        # Ограничиваем длину от 6 до 64
         if length < 6: length = 6
         if length > 64: length = 64
             
@@ -37,12 +33,14 @@ def password():
         generated_password = ''.join(random.choice(characters) for i in range(length))
         
     return render_template('password.html', password=generated_password)
-    # --- НОВАЯ ИГРА ---
+
+# --- ИГРА "УГАДАЙ ЧИСЛО" ---
 @app.route('/game', methods=['GET', 'POST'])
 def game():
     message = ""
     is_win = False
     
+    # Если пользователь зашел впервые, загадываем число
     if 'secret_number' not in session:
         session['secret_number'] = random.randint(1, 100)
         session['attempts'] = 0
@@ -60,6 +58,7 @@ def game():
             else:
                 is_win = True
                 message = f"🎉 Победа! Ты угадал число {secret} за {session['attempts']} попыток!"
+                # Очищаем сессию, чтобы в следующий раз загадать новое число
                 session.pop('secret_number', None)
                 session.pop('attempts', None)
         except ValueError:
