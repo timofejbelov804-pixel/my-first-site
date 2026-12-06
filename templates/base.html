@@ -115,36 +115,37 @@
             font-family: monospace; font-size: 22px; color: #38bdf8;
             word-break: break-all;
         }
-              /* Адаптация для телефонов */
+                     /* Адаптация для телефонов */
         @media (max-width: 600px) {
             .top-nav {
-                padding: 15px 5px;
+                padding: 15px 10px;
                 gap: 8px;
-                /* Делаем горизонтальную прокрутку для меню, если оно не влезает */
-                flex-wrap: nowrap; 
-                overflow-x: auto;
-                justify-content: flex-start;
+                flex-wrap: wrap;
+                justify-content: center;
             }
-            /* Скрываем полосу прокрутки у меню, чтобы было красиво */
-            .top-nav::-webkit-scrollbar { display: none; }
             
             .nav-btn {
-                padding: 8px 14px;
+                padding: 8px 12px;
                 font-size: 13px;
-                white-space: nowrap; /* Запрещаем переносить текст внутри кнопки */
             }
+            
             .container {
-                padding: 10px;
+                padding: 10px 5px; /* Уменьшаем отступы по бокам, чтобы карточка была шире */
             }
+            
             .card {
-                padding: 25px 15px;
+                padding: 30px 15px; /* Внутри карточки оставляем место для текста */
+                border-radius: 16px;
             }
+            
             h1 { 
-                font-size: 22px; /* Уменьшаем заголовок */
+                font-size: 26px; /* Делаем заголовок крупнее */
                 margin-bottom: 15px;
             }
+            
             p { 
-                font-size: 15px; 
+                font-size: 17px; /* Делаем основной текст крупнее и читабельнее */
+                line-height: 1.5;
                 margin-bottom: 15px; 
             }
         }
