@@ -8,26 +8,35 @@
         <p>Выберите стиль и язык, и я придумаю вам крутой ник!</p>
         
         <form method="POST" action="/nickname">
-            <!-- Выбор языка -->
+            
+            <!-- ПЕРВЫЙ СПИСОК: Выбор языка -->
             <div class="form-group">
                 <select name="lang" style="width: 100%; padding: 12px; border-radius: 12px; border: 1px solid #475569; background-color: #0f172a; color: white; font-size: 16px; outline: none; cursor: pointer; margin-bottom: 15px;">
-                    <option value="ru">🇷🇺 Русский</option>
-                    <option value="en">🇬🇧 English</option>
+                    
+                    <!-- Вот здесь мы добавили проверку selected -->
+                    <option value="ru" {% if selected_lang == 'ru' %}selected{% endif %}>🇷🇺 Русский</option>
+                    <option value="en" {% if selected_lang == 'en' %}selected{% endif %}>🇬🇧 English</option>
+                    
                 </select>
             </div>
 
-            <!-- Выбор стиля -->
+            <!-- ВТОРОЙ СПИСОК: Выбор стиля -->
             <div class="form-group style-select-group">
                 <select name="style" style="width: 100%; padding: 12px; border-radius: 12px; border: 1px solid #475569; background-color: #0f172a; color: white; font-size: 16px; outline: none; cursor: pointer;">
-                    <option value="fantasy">⚔️ Фэнтези (Fantasy)</option>
-                    <option value="space">🚀 Космос (Space)</option>
-                    <option value="hacker">💻 Хакер (Hacker)</option>
+                    
+                    <!-- Вот здесь мы тоже добавили проверку selected -->
+                    <option value="fantasy" {% if selected_style == 'fantasy' %}selected{% endif %}>⚔️ Фэнтези (Fantasy)</option>
+                    <option value="space" {% if selected_style == 'space' %}selected{% endif %}>🚀 Космос (Space)</option>
+                    <option value="hacker" {% if selected_style == 'hacker' %}selected{% endif %}>💻 Хакер (Hacker)</option>
+                    
                 </select>
             </div>
             
+            <!-- Кнопка -->
             <button type="submit" class="btn" style="margin-top: 10px;">Сгенерировать ник</button>
         </form>
 
+        <!-- Блок вывода результата -->
         {% if nickname %}
         <div class="result-box">
             <div style="font-size: 16px; color: #94a3b8; margin-bottom: 10px;">Ваш никнейм:</div>
@@ -36,14 +45,11 @@
         {% endif %}
     </div>
 
-    <!-- Стили для разных экранов -->
+    <!-- Стили для отступов -->
     <style>
-        /* По умолчанию (для компьютеров) делаем большой отступ, чтобы список не закрывал кнопку */
         .style-select-group {
             margin-bottom: 45px; 
         }
-
-        /* Для телефонов (ширина экрана до 600px) делаем отступ маленьким и аккуратным */
         @media (max-width: 600px) {
             .style-select-group {
                 margin-bottom: 20px;
