@@ -5,16 +5,26 @@
 {% block content %}
     <div class="card">
         <h1>Генератор никнеймов 🎭</h1>
-        <p>Выберите стиль, и я придумаю вам крутой ник!</p>
+        <p>Выберите стиль и язык, и я придумаю вам крутой ник!</p>
         
         <form method="POST" action="/nickname">
+            <!-- Выбор языка -->
             <div class="form-group">
-                <select name="style" style="width: 100%; padding: 15px; border-radius: 12px; border: 1px solid #475569; background-color: #0f172a; color: white; font-size: 18px; outline: none; cursor: pointer; margin-bottom: 15px;">
-                    <option value="fantasy">⚔️ Фэнтези</option>
-                    <option value="space">🚀 Космос</option>
-                    <option value="hacker">💻 Хакер</option>
+                <select name="lang" style="width: 100%; padding: 12px; border-radius: 12px; border: 1px solid #475569; background-color: #0f172a; color: white; font-size: 16px; outline: none; cursor: pointer; margin-bottom: 10px;">
+                    <option value="ru">🇷🇺 Русский</option>
+                    <option value="en">🇬🇧 English</option>
                 </select>
             </div>
+
+            <!-- Выбор стиля -->
+            <div class="form-group" style="position: relative; z-index: 10;">
+                <select name="style" style="width: 100%; padding: 12px; border-radius: 12px; border: 1px solid #475569; background-color: #0f172a; color: white; font-size: 16px; outline: none; cursor: pointer; margin-bottom: 15px;">
+                    <option value="fantasy">⚔️ Фэнтези (Fantasy)</option>
+                    <option value="space">🚀 Космос (Space)</option>
+                    <option value="hacker">💻 Хакер (Hacker)</option>
+                </select>
+            </div>
+            
             <button type="submit" class="btn">Сгенерировать ник</button>
         </form>
 
