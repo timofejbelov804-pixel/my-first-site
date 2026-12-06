@@ -65,47 +65,23 @@ def game():
 
     return render_template('game.html', message=message, is_win=is_win, attempts=session.get('attempts', 0))
 
-# --- КОПИЛКА МЕЧТЫ ---
-@app.route('/savings', methods=['GET', 'POST'])
-def savings():
-    goal = 0
-    current = 0
-    percent = 0
-    message = ""
-    is_complete = False
-
-    if request.method == 'POST':
-        try:
-            goal = float(request.form.get('goal', 0))
-            current = float(request.form.get('current', 0))
-            
-            if goal > 0:
-                percent = (current / goal) * 100
-                if percent > 100:
-                    percent = 100
-                
-                if current >= goal:
-                    message = "🎉 Поздравляю! Вы накопили на свою мечту!"
-                    is_complete = True
-                else:
-                    message = f"Вам осталось накопить: {goal - current:.2f} руб."
-            else:
-                message = "Цель должна быть больше нуля."
-        except ValueError:
-            message = "Пожалуйста, введите числа."
-
-    return render_template('savings.html', goal=goal, current=current, percent=round(percent, 1), message=message, is_complete=is_complete)
 
 # --- ГЕНЕРАТОР НИКНЕЙМОВ ---
 @app.route('/nickname', methods=['GET', 'POST'])
 def nickname():
     generated_nick = ""
+    selected_lang = "ru"     # Значения по умолчанию
+    selected_style = "fantasy" # Значения по умолчанию
     
     if request.method == 'POST':
         style = request.form.get('style', 'fantasy')
         lang = request.form.get('lang', 'ru')
         
-        # Русский язык
+        # Сохраняем выбор пользователя, чтобы передать его в HTML
+        selected_lang = lang
+        selected_style = style
+        
+        # ... (дальше идет ваш код со словарями, он не меняется) ...
         adjectives_ru = {
             'fantasy': ['Темный', 'Огненный', 'Ледяной', 'Древний', 'Магический', 'Кровавый', 'Серебряный', 'Проклятый'],
             'space': ['Космический', 'Звездный', 'Лунный', 'Туманный', 'Сверхновый', 'Галактический', 'Метеоритный'],
@@ -117,7 +93,6 @@ def nickname():
             'hacker': ['Код', 'Ноль', 'Вирус', 'Питон', 'Скрипт', 'Файрвол', 'Хакер', 'Аноним', 'Терминал']
         }
 
-        # Английский язык
         adjectives_en = {
             'fantasy': ['Dark', 'Fire', 'Ice', 'Ancient', 'Magic', 'Blood', 'Silver', 'Cursed', 'Shadow'],
             'space': ['Cosmic', 'Star', 'Lunar', 'Nebula', 'Supernova', 'Galactic', 'Meteor', 'Astro'],
@@ -140,7 +115,8 @@ def nickname():
         number = random.randint(1, 99)
         generated_nick = f"{adj}{space}{noun}{number}"
 
-    return render_template('nickname.html', nickname=generated_nick)
+    # Передаем selected_lang и selected_style в HTML
+    return render_template('nickname.html', nickname=generated_nick, selected_lang=selected_lang, selected_style=selected_style)
 
 if __name__ == '__main__':
     app.run(debug=True)
