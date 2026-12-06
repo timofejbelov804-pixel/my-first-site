@@ -16,21 +16,20 @@
                 </select>
             </div>
 
-            <!-- Выбор стиля (добавил margin-bottom побольше) -->
+            <!-- Выбор стиля -->
             <div class="form-group">
-                <select name="style" style="width: 100%; padding: 12px; border-radius: 12px; border: 1px solid #475569; background-color: #0f172a; color: white; font-size: 16px; outline: none; cursor: pointer; margin-bottom: 40px;">
+                <select name="style" style="width: 100%; padding: 12px; border-radius: 12px; border: 1px solid #475569; background-color: #0f172a; color: white; font-size: 16px; outline: none; cursor: pointer; margin-bottom: 15px;">
                     <option value="fantasy">⚔️ Фэнтези (Fantasy)</option>
                     <option value="space">🚀 Космос (Space)</option>
                     <option value="hacker">💻 Хакер (Hacker)</option>
                 </select>
             </div>
             
-            <!-- Кнопка (добавил position relative и z-index) -->
-            <button type="submit" class="btn" style="position: relative; z-index: 20;">Сгенерировать ник</button>
+            <button type="submit" class="btn">Сгенерировать ник</button>
         </form>
 
         {% if nickname %}
-        <div class="result-box" style="margin-top: 30px;">
+        <div class="result-box">
             <div style="font-size: 16px; color: #94a3b8; margin-bottom: 10px;">Ваш никнейм:</div>
             <strong style="font-size: 28px;">{{ nickname }}</strong>
         </div>
