@@ -65,6 +65,36 @@ def game():
             message = "Введи нормальное число!"
 
     return render_template('game.html', message=message, is_win=is_win, attempts=session.get('attempts', 0))
+# --- ГЕНЕРАТОР НИКНЕЙМОВ ---
+@app.route('/nickname', methods=['GET', 'POST'])
+def nickname():
+    generated_nick = ""
+    
+    if request.method == 'POST':
+        style = request.form.get('style', 'fantasy')
+        
+        # Списки слов для разных стилей
+        adjectives = {
+            'fantasy': ['Темный', 'Огненный', 'Ледяной', 'Древний', 'Магический', 'Кровавый', 'Серебряный', 'Проклятый'],
+            'space': ['Космический', 'Звездный', 'Лунный', 'Туманный', 'Сверхновый', 'Галактический', 'Метеоритный'],
+            'hacker': ['Цифровой', 'Теневой', 'Нулевой', 'Бинарный', 'Анонимный', 'Кибер', 'Скрытый', 'Хакерский']
+        }
+        
+        nouns = {
+            'fantasy': ['Рыцарь', 'Дракон', 'Маг', 'Волк', 'Орк', 'Эльф', 'Вампир', 'Клинок', 'Титан'],
+            'space': ['Странник', 'Пилот', 'Астронавт', 'Комета', 'Спутник', 'Марсоход', 'Пришелец', 'Космонавт'],
+            'hacker': ['Код', 'Ноль', 'Вирус', 'Питон', 'Скрипт', 'Файрвол', 'Хакер', 'Аноним', 'Терминал']
+        }
+        
+        # Выбираем случайное прилагательное и существительное
+        adj = random.choice(adjectives.get(style, adjectives['fantasy']))
+        noun = random.choice(nouns.get(style, nouns['fantasy']))
+        
+        # Иногда добавляем число в конец для уникальности
+        number = random.randint(1, 99)
+        
+        generated_nick = f"{adj}{noun}{number}"
 
+    return render_template('nickname.html', nickname=generated_nick)
 if __name__ == '__main__':
     app.run(debug=True)
