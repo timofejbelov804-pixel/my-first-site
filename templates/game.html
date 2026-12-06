@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}Угадай число{% endblock %}
+
+{% block content %}
+    <div class="card">
+        <h1>Угадай число 🎯</h1>
+        <p>Я загадал число от 1 до 100. Сможешь его найти?</p>
+        
+        <form method="POST" action="/game">
+            <div class="form-group">
+                <input type="number" name="guess" min="1" max="100" placeholder="Твой вариант" required>
+            </div>
+            <button type="submit" class="btn">Проверить</button>
+        </form>
+
+        {% if message %}
+            <div class="result-box" style="{% if is_win %}border-color: #4ade80; color: #4ade80;{% elif 'больше' in message or 'меньше' in message %}border-color: #38bdf8; color: #38bdf8;{% else %}border-color: #f87171; color: #f87171;{% endif %}">
+                {{ message }}
+            </div>
+        {% endif %}
+        
+        {% if attempts > 0 and not is_win %}
+            <div style="color: #94a3b8; font-size: 14px; margin-top: 15px;">Попыток сделано: {{ attempts }}</div>
+        {% endif %}
+    </div>
+{% endblock %}
